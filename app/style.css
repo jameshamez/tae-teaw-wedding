@@ -103,12 +103,11 @@ html:has(.waiting){overflow:hidden}
 .grid button:hover{box-shadow:0 20px 44px #58393245}
 .grid button:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#fff9,#fff0 45%);opacity:0;transition:opacity .3s;pointer-events:none}
 .grid button:hover:after{opacity:.6}
-/* คืนโคมลอยท้ายหน้า */
-footer{position:relative;overflow:hidden;isolation:isolate;min-height:115svh;padding-top:38svh;color:#fff0dd;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,#0000),radial-gradient(1px 1px at 70% 60%,#fff,#0000),radial-gradient(2px 2px at 45% 80%,#ffe9bd,#0000),radial-gradient(1px 1px at 88% 15%,#fff,#0000),linear-gradient(#fffbf6,#f6cdb8 13%,#b9809a 28%,#594576 46%,#29264f 68%,#191a3c);background-size:190px 230px,140px 170px,310px 270px,230px 190px,100% 100%}
-footer h2{color:#ffdca6;text-shadow:0 0 30px #ffb95e80}
-.lanterns{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.lanterns span{position:absolute;top:100%;aspect-ratio:3/4;border-radius:42% 42% 24% 24%;background:radial-gradient(circle at 50% 88%,#fffbd8,#ffc45e 38%,#ee8238 75%,#cf5f34);box-shadow:0 0 26px 7px #ffa84a80;animation:float linear infinite}
-@keyframes float{0%{transform:translate(0,0) rotate(-4deg);opacity:0}6%{opacity:1}35%{transform:translate(26px,-40svh) rotate(4deg)}70%{transform:translate(-18px,-80svh) rotate(-3deg);opacity:1}100%{transform:translate(20px,-112svh) rotate(3deg);opacity:0}}
+/* ลูกโป่งหัวใจท้ายหน้า */
+footer{position:relative;overflow:hidden;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 48%,#fffaf2 0,#fffaf2b0 24%,#fffaf200 52%),radial-gradient(circle at 12% 78%,#ffe3b899,#ffe3b800 24%),radial-gradient(circle at 90% 65%,#f3b9b899,#f3b9b800 28%),linear-gradient(#fffbf6,#fbe6da 35%,#f5cdc6 75%,#efbdb9)}
+.balloons{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.balloons svg{position:absolute;top:100%;filter:drop-shadow(0 8px 10px #a5595230);animation:float linear infinite}
+@keyframes float{0%{transform:translate(0,0) rotate(-4deg);opacity:0}6%{opacity:.95}35%{transform:translate(16px,-45svh) rotate(4deg)}70%{transform:translate(-10px,-88svh) rotate(-3deg);opacity:.95}100%{transform:translate(12px,-125svh) rotate(3deg);opacity:0}}
 @media(max-width:650px){
 nav{font-size:13px;padding:22px 5%}nav div{gap:16px}.logo{font-size:28px}
 h1{font-size:16vw}h3{font-size:21px}.date{font-size:21px}.title{top:27%}

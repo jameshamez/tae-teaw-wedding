@@ -80,8 +80,8 @@ export function Hearts(){
  if(next===FULL)celebrate();else burst(r.left+r.width/2,r.top+r.height/2,7,8)
  }
  const done=n===FULL
- return <><div className="lanterns" aria-hidden="true">{Array.from({length:7+n},(_,i)=><span key={i} style={{left:(i%2?62:2)+i*11.7%26+'%',width:22+i*13%26,animationDuration:15+i*7%11+'s',animationDelay:i<7?-i*3.1+'s':'0s'}}/>)}</div>
+ return <><div className="balloons" aria-hidden="true">{Array.from({length:7+n},(_,i)=><svg key={i} viewBox="0 0 40 84" style={{left:(i%2?64:2)+i*11.7%25+'%',width:30+i*13%30,color:['#e79a9f','#f6c3bd','#d9727f','#fff6ea','#e8bd78'][i%5],animationDuration:16+i*7%11+'s',animationDelay:i<7?-i*3.1+'s':'0s'}}><path d="M20 37q-5 12 0 23t-1 23" fill="none" stroke="#b98a6c" strokeWidth=".8"/><path d="M20 35C-9 17 6-5 20 6c14-11 29 11 0 29zM17 38l3-4 3 4z" fill="currentColor"/><path d="M8 17c-1-5 2-8 5-8" fill="none" stroke="#fff" strokeOpacity=".75" strokeWidth="2.2" strokeLinecap="round"/></svg>)}</div>
  <div className="hearts"><button aria-label="ส่งหัวใจให้แต้วกับเต้" onClick={tap}>
  <svg key={n} viewBox="0 0 24 22" width="104" aria-hidden="true"><defs><linearGradient id="fill" x1="0" y1="1" x2="0" y2="0"><stop offset={n/FULL} stopColor="#d9727f"/><stop offset={n/FULL} stopColor="#fff9ef"/></linearGradient></defs><path fill="url(#fill)" stroke="#a55952" strokeWidth=".7" d="M12 21C-7 9 4-3 12 4c8-7 19 5 0 17z"/></svg></button>
- <p aria-live="polite">{done?'เต็มแล้ว! รักกันนาน ๆ นะแต้วเต้ 🎉':n?'อีก '+(FULL-n)+' ทีเต็ม กดต่อเลย!':'กดหัวใจรัว ๆ ปล่อยโคมให้เต็มฟ้า'}</p></div></>
+ <p aria-live="polite">{done?'เต็มแล้ว! รักกันนาน ๆ นะแต้วเต้ 🎉':n?'อีก '+(FULL-n)+' ทีเต็ม กดต่อเลย!':'กดหัวใจรัว ๆ ปล่อยลูกโป่งให้เต็มฟ้า'}</p></div></>
 }
