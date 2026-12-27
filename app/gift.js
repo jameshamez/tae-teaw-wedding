@@ -36,13 +36,13 @@ export function Letter({small}){
 }
 export function Album({photos}){
  const ref=useRef(), start=useRef(0)
- const [i,set]=useState(0), [play,setPlay]=useState(false)
+ const [i,set]=useState(0), [playing,setPlaying]=useState(false)
  const move=d=>{play('swish');set(v=>(v+d+photos.length)%photos.length)}
  useEffect(()=>{
- if(!play)return
+ if(!playing)return
  const t=setInterval(()=>{play('swish');set(v=>(v+1)%photos.length)},3000)
  return ()=>clearInterval(t)
- },[play,photos.length])
+ },[playing,photos.length])
  // เอียงรูปแบบ 3 มิติตามเมาส์
  const tilt=e=>{
  if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion:reduce)').matches)return
@@ -50,9 +50,9 @@ export function Album({photos}){
  el.style.rotate=`${-y} ${x} 0.001 ${Math.hypot(x,y)*22}deg`
  el.style.setProperty('--x',(x+.5)*100+'%');el.style.setProperty('--y',(y+.5)*100+'%')
  }
- return <section id="album"><h2>Sweet Moments</h2><button className="show" onClick={()=>{play('chime');set(0);setPlay(true);ref.current.showModal()}}>▶ เล่นสไลด์โชว์</button><div className="grid">{photos.map((src,j)=><button key={src} onPointerMove={tilt} onPointerLeave={e=>e.currentTarget.style.rotate=''} onClick={()=>{play('shutter');set(j);ref.current.showModal()}}><img src={src} loading="lazy" alt={'แต้วกับเต้ ภาพที่ '+(j+1)}/></button>)}</div>
- <dialog ref={ref} className="viewer" aria-label="ดูภาพ" onClose={()=>setPlay(false)} onKeyDown={e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}}>
+ return <section id="album"><h2>Sweet Moments</h2><button className="show" onClick={()=>{play('chime');set(0);setPlaying(true);ref.current.showModal()}}>▶ เล่นสไลด์โชว์</button><div className="grid">{photos.map((src,j)=><button key={src} onPointerMove={tilt} onPointerLeave={e=>e.currentTarget.style.rotate=''} onClick={()=>{play('shutter');set(j);ref.current.showModal()}}><img src={src} loading="lazy" alt={'แต้วกับเต้ ภาพที่ '+(j+1)}/></button>)}</div>
+ <dialog ref={ref} className="viewer" aria-label="ดูภาพ" onClose={()=>setPlaying(false)} onKeyDown={e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}}>
  <button className="close" aria-label="ปิด" onClick={()=>ref.current.close()}>×</button>
  <img key={i} src={photos[i]} alt={'ภาพที่ '+(i+1)} onTouchStart={e=>start.current=e.touches[0].clientX} onTouchEnd={e=>{const dx=start.current-e.changedTouches[0].clientX;if(Math.abs(dx)>45)move(Math.sign(dx))}}/>
- <button aria-label="ก่อนหน้า" onClick={()=>move(-1)}>←</button> {i+1} / {photos.length} <button aria-label="ถัดไป" onClick={()=>move(1)}>→</button> <button aria-label={play?'หยุดสไลด์โชว์':'เล่นสไลด์โชว์'} onClick={()=>setPlay(!play)}>{play?'❚❚':'▶'}</button></dialog></section>
+ <button aria-label="ก่อนหน้า" onClick={()=>move(-1)}>←</button> {i+1} / {photos.length} <button aria-label="ถัดไป" onClick={()=>move(1)}>→</button> <button aria-label={playing?'หยุดสไลด์โชว์':'เล่นสไลด์โชว์'} onClick={()=>setPlaying(!playing)}>{playing?'❚❚':'▶'}</button></dialog></section>
 }
