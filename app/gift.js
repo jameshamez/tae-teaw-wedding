@@ -1,6 +1,7 @@
 'use client'
 import {useEffect,useState,useRef} from 'react'
 import {burst,celebrate} from './fx'
+import {play} from './sound'
 export function Clock(){
  const [seconds,set]=useState(null)
  useEffect(()=>{
@@ -12,18 +13,18 @@ export function Clock(){
  },[])
  const n=Math.abs(seconds)
  return <div className="clock">{seconds===null?'':seconds<0?'นับถอยหลังสู่วันแต่งงาน':'เริ่มต้นชีวิตคู่มาแล้ว'}
- <div>{[Math.floor(n/86400),Math.floor(n/3600)%24,Math.floor(n/60)%60,n%60].map((v,i)=><span key={i}><b>{String(v).padStart(2,'0')}</b>{['วัน','ชั่วโมง','นาที','วินาที'][i]}</span>)}</div></div>
+ <div>{[Math.floor(n/86400),Math.floor(n/3600)%24,Math.floor(n/60)%60,n%60].map((v,i)=><span key={i}><b key={v}>{String(v).padStart(2,'0')}</b>{['วัน','ชั่วโมง','นาที','วินาที'][i]}</span>)}</div></div>
 }
 export function Letter({small}){
  const ref=useRef(), timer=useRef()
  const [step,set]=useState('sealed')
  const open=()=>{
  if(step!=='sealed')return
- set('opening')
- timer.current=setTimeout(()=>{set('open');burst(innerWidth/2,innerHeight*.4,50,12)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1100)
+ set('opening');play('paper')
+ timer.current=setTimeout(()=>{set('open');play('chime');burst(innerWidth/2,innerHeight*.4,50,12)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1100)
  }
  const reset=()=>{clearTimeout(timer.current);set('sealed')}
- return <><button className={small?'plain':'open'} onClick={()=>ref.current.showModal()}>{small?'คำอวยพร':<><svg width="20" height="18" viewBox="0 0 24 20" fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="1" y="2" width="22" height="16" rx="2"/><path d="M2 4l10 7L22 4"/></svg>เปิดจดหมายจากเพื่อน</>}</button>
+ return <><button className={small?'plain':'open'} onClick={()=>{play('swish');ref.current.showModal()}}>{small?'คำอวยพร':<><svg width="20" height="18" viewBox="0 0 24 20" fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="1" y="2" width="22" height="16" rx="2"/><path d="M2 4l10 7L22 4"/></svg>เปิดจดหมายจากเพื่อน</>}</button>
  <dialog ref={ref} className={step==='open'?'letter':'sealed'} aria-label="จดหมายจากเพื่อน" onClose={reset}>
  {step!=='open'?<button className={'envelope '+step} aria-label="แกะซองจดหมาย" onClick={open}><span className="paper"/><span className="pocket"/><span className="flap"/><span className="seal">T&T</span><span className="hint">แตะเพื่อแกะซอง</span></button>
  :<div className="lines"><h2>Congrats!</h2><h3>แต้ว เต้ ยินดีด้วยน้าา</h3>
@@ -36,13 +37,20 @@ export function Letter({small}){
 export function Album({photos}){
  const ref=useRef(), start=useRef(0)
  const [i,set]=useState(0), [play,setPlay]=useState(false)
- const move=d=>set(v=>(v+d+photos.length)%photos.length)
+ const move=d=>{play('swish');set(v=>(v+d+photos.length)%photos.length)}
  useEffect(()=>{
  if(!play)return
- const t=setInterval(()=>set(v=>(v+1)%photos.length),3000)
+ const t=setInterval(()=>{play('swish');set(v=>(v+1)%photos.length)},3000)
  return ()=>clearInterval(t)
  },[play,photos.length])
- return <section id="album"><h2>Sweet Moments</h2><button className="show" onClick={()=>{set(0);setPlay(true);ref.current.showModal()}}>▶ เล่นสไลด์โชว์</button><div className="grid">{photos.map((src,j)=><button key={src} onClick={()=>{set(j);ref.current.showModal()}}><img src={src} loading="lazy" alt={'แต้วกับเต้ ภาพที่ '+(j+1)}/></button>)}</div>
+ // เอียงรูปแบบ 3 มิติตามเมาส์
+ const tilt=e=>{
+ if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ const el=e.currentTarget,r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5
+ el.style.rotate=`${-y} ${x} 0.001 ${Math.hypot(x,y)*22}deg`
+ el.style.setProperty('--x',(x+.5)*100+'%');el.style.setProperty('--y',(y+.5)*100+'%')
+ }
+ return <section id="album"><h2>Sweet Moments</h2><button className="show" onClick={()=>{play('chime');set(0);setPlay(true);ref.current.showModal()}}>▶ เล่นสไลด์โชว์</button><div className="grid">{photos.map((src,j)=><button key={src} onPointerMove={tilt} onPointerLeave={e=>e.currentTarget.style.rotate=''} onClick={()=>{play('shutter');set(j);ref.current.showModal()}}><img src={src} loading="lazy" alt={'แต้วกับเต้ ภาพที่ '+(j+1)}/></button>)}</div>
  <dialog ref={ref} className="viewer" aria-label="ดูภาพ" onClose={()=>setPlay(false)} onKeyDown={e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}}>
  <button className="close" aria-label="ปิด" onClick={()=>ref.current.close()}>×</button>
  <img key={i} src={photos[i]} alt={'ภาพที่ '+(i+1)} onTouchStart={e=>start.current=e.touches[0].clientX} onTouchEnd={e=>{const dx=start.current-e.changedTouches[0].clientX;if(Math.abs(dx)>45)move(Math.sign(dx))}}/>

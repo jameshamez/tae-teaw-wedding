@@ -2,7 +2,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:#fffbf6;color:#583932;font:16px/1.85 'Noto Sans Thai',sans-serif;text-align:center}
 button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none;background:none;border:none;padding:0}
-header{height:max(100svh,55vw,690px);background:url(/lake.png) center bottom/100% 100% no-repeat;position:relative}
+header{height:max(100svh,55vw,690px);position:relative;overflow:hidden}
 nav,nav div,.open,.clock div{display:flex;align-items:center;justify-content:center;gap:28px}
 nav{justify-content:space-between;padding:2.5vh 6%;font-size:15px}
 .logo,i,h2{font:400 36px Parisienne,cursive}
@@ -23,8 +23,7 @@ p{margin:6px auto 18px}
 .clock{border-block:1px solid #e7d7c7;max-width:500px;margin:34px auto;padding:24px 0;font-size:14px}
 .clock div{gap:4vw}
 b{display:block;font:500 42px 'Cormorant Garamond';color:#a55952}
-footer{background:#f8e8df}
-dialog{background:#fff9ef;border:0;padding:55px min(6vw,65px);width:min(620px,92vw);color:inherit;outline:1px solid #dabc9a;outline-offset:-12px}
+dialog{background:#fff9ef;border:0;padding:55px min(6vw,65px);width:min(620px,92vw);color:#583932;outline:1px solid #dabc9a;outline-offset:-12px}
 dialog[open]{animation:rise .55s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}}
 dialog h2{font-size:48px}
@@ -32,7 +31,7 @@ dialog::backdrop{background:#30201cb8;backdrop-filter:blur(5px)}
 .close{position:absolute;right:14px;top:14px;font:28px/44px serif;width:44px;background:#fff9ef;border-radius:50%}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1050px;margin:auto}
 .grid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
-.petals{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;pointer-events:none}
+.petals{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;z-index:30;margin:0;padding:0;border:0;background:none;pointer-events:none}
 .sealed{background:none;outline:none;overflow:visible;padding:70px 0}
 .envelope{position:relative;display:block;width:min(400px,84vw);aspect-ratio:3/2;margin:auto;perspective:900px;filter:drop-shadow(0 18px 30px #0005)}
 .envelope span{position:absolute;display:block}
@@ -67,7 +66,49 @@ dialog::backdrop{background:#30201cb8;backdrop-filter:blur(5px)}
 .viewer{width:fit-content;padding:12px;outline:none}
 .viewer img{display:block;max-width:84vw;max-height:75svh}
 .viewer button{padding:8px 12px}
-@media(max-aspect-ratio: 3/2){header{background-size:auto 100%}}
+/* ฉากเปิดตัว */
+.scene{position:absolute;inset:0;background:url(/lake.png) center/100% 100% no-repeat;transform-origin:50% 62%;animation:arrive 4s cubic-bezier(.16,.8,.3,1) both}
+@media(max-aspect-ratio: 3/2){.scene{inset:0 auto 0 50%;height:100%;aspect-ratio:1586/992;translate:-50%}}
+@keyframes arrive{from{transform:scale(1.22)}}
+.sun{position:absolute;left:64.4%;top:57.8%;width:34%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#fff3c9cc,#ffd98a66 25%,#ffc48a22 50%,#0000 70%);animation:glow 5s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.18);opacity:.65}}
+.glint{position:absolute;width:20px;height:20px;background:#fffbe6;clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%);animation:glint 2.6s ease-in-out infinite both}
+@keyframes glint{0%,100%{transform:scale(0)}50%{transform:scale(1) rotate(45deg)}}
+nav{position:relative;z-index:1}
+h1{padding:.18em 0;margin-block:calc(2vh - .18em) calc(.5vh - .18em);background:linear-gradient(100deg,#583932 40%,#d99a4e 47%,#fff0c4 50%,#d99a4e 53%,#583932 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.title>h1{animation:rise 1s .2s both,shine 7s 1.4s ease-in-out infinite}
+@keyframes shine{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+.waiting *{animation-play-state:paused!important}
+html:has(.waiting){overflow:hidden}
+.intro{position:fixed;inset:0;z-index:20;overflow:hidden;color:#ffeeda;transition:visibility 0s 2.2s}
+.intro.gone{visibility:hidden;pointer-events:none}
+.drape{position:absolute;inset:0 50% 0 0;background:linear-gradient(#0000 60%,#2a0d1280),repeating-linear-gradient(90deg,#6d2b34 0,#93434a 28px,#7c343c 46px,#4f1c25 74px,#6d2b34 88px);box-shadow:0 0 50px #2a0d12a0;border-right:3px solid #d8ab67;transform-origin:left;transition:transform 2.1s cubic-bezier(.7,0,.2,1)}
+.drape.right{inset:0 0 0 50%;scale:-1 1;transform-origin:center}
+.gone .drape{transform:translateX(-108%) skewX(7deg)}
+.intro button{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(#3b1219b3,#3b121966 38%,#0000 65%);transition:opacity .5s,transform .7s;-webkit-tap-highlight-color:transparent}
+.gone button{opacity:0;transform:scale(1.25)}
+.intro button:focus-visible{outline:2px solid #e9c58d;outline-offset:-14px}
+.names{font:400 clamp(58px,11vw,112px)/1.3 Parisienne,cursive}.names i{color:#e9c58d}
+.wax{width:104px;height:104px;margin:26px 0 22px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#f8dfa9,#d6a352 55%,#a87430);color:#6d2b34;font:34px/104px Parisienne,cursive;box-shadow:0 8px 24px #0007,inset 0 0 0 7px #fff3,inset 0 0 0 8px #a8743066;animation:beat 1.8s infinite}
+.tap{font:400 21px 'Noto Serif Thai',serif}.tip{font-size:14px;opacity:.85}
+.music{position:fixed;right:18px;bottom:18px;z-index:10;width:50px;height:50px;border-radius:50%;background:#fff9ef;box-shadow:0 5px 18px #58393240;display:flex;align-items:center;justify-content:center;gap:3px}
+.music i{width:3px;height:18px;border-radius:3px;background:#a55952;transform:scaleY(.2)}
+.music.on i{animation:bars .9s ease-in-out infinite alternate}
+.music i:nth-child(2){animation-delay:-.5s!important}.music i:nth-child(3){animation-delay:-.2s!important}.music i:nth-child(4){animation-delay:-.7s!important}
+@keyframes bars{to{transform:scaleY(1)}}
+.clock b{animation:tick .45s}
+@keyframes tick{from{opacity:.2;transform:translateY(-9px)}}
+.grid{perspective:900px}
+.grid button{position:relative}
+.grid button:hover{box-shadow:0 20px 44px #58393245}
+.grid button:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#fff9,#fff0 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.grid button:hover:after{opacity:.6}
+/* คืนโคมลอยท้ายหน้า */
+footer{position:relative;overflow:hidden;isolation:isolate;min-height:115svh;padding-top:38svh;color:#fff0dd;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,#0000),radial-gradient(1px 1px at 70% 60%,#fff,#0000),radial-gradient(2px 2px at 45% 80%,#ffe9bd,#0000),radial-gradient(1px 1px at 88% 15%,#fff,#0000),linear-gradient(#fffbf6,#f6cdb8 13%,#b9809a 28%,#594576 46%,#29264f 68%,#191a3c);background-size:190px 230px,140px 170px,310px 270px,230px 190px,100% 100%}
+footer h2{color:#ffdca6;text-shadow:0 0 30px #ffb95e80}
+.lanterns{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.lanterns span{position:absolute;top:100%;aspect-ratio:3/4;border-radius:42% 42% 24% 24%;background:radial-gradient(circle at 50% 88%,#fffbd8,#ffc45e 38%,#ee8238 75%,#cf5f34);box-shadow:0 0 26px 7px #ffa84a80;animation:float linear infinite}
+@keyframes float{0%{transform:translate(0,0) rotate(-4deg);opacity:0}6%{opacity:1}35%{transform:translate(26px,-40svh) rotate(4deg)}70%{transform:translate(-18px,-80svh) rotate(-3deg);opacity:1}100%{transform:translate(20px,-112svh) rotate(3deg);opacity:0}}
 @media(max-width:650px){
 nav{font-size:13px;padding:22px 5%}nav div{gap:16px}.logo{font-size:28px}
 h1{font-size:16vw}h3{font-size:21px}.date{font-size:21px}.title{top:27%}
